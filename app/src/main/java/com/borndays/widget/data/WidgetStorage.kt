@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
+import com.borndays.widget.model.AvatarSizePreset
 import com.borndays.widget.model.BuiltinBackground
 import com.borndays.widget.model.SubtitleMode
 import com.borndays.widget.model.WidgetConfig
@@ -73,6 +74,10 @@ object WidgetStorage {
             put("useLunarBirthday", config.useLunarBirthday)
             put("inclusiveFirstDay", config.inclusiveFirstDay)
             put("avatarPath", config.avatarPath ?: JSONObject.NULL)
+            put("avatarScale", config.avatarScale.toDouble())
+            put("avatarOffsetX", config.avatarOffsetX.toDouble())
+            put("avatarOffsetY", config.avatarOffsetY.toDouble())
+            put("avatarSizePreset", config.avatarSizePreset.id)
             put("showAvatar", config.showAvatar)
             put("useCustomBackground", config.useCustomBackground)
             put("builtinBackgroundId", config.builtinBackgroundId)
@@ -100,6 +105,10 @@ object WidgetStorage {
                 useLunarBirthday = json.optBoolean("useLunarBirthday", false),
                 inclusiveFirstDay = json.optBoolean("inclusiveFirstDay", true),
                 avatarPath = json.optString("avatarPath", "").takeIf { it.isNotBlank() && it != "null" },
+                avatarScale = json.optDouble("avatarScale", 1.0).toFloat().coerceIn(1.0f, 4.0f),
+                avatarOffsetX = json.optDouble("avatarOffsetX", 0.0).toFloat(),
+                avatarOffsetY = json.optDouble("avatarOffsetY", 0.0).toFloat(),
+                avatarSizePreset = AvatarSizePreset.fromId(json.optString("avatarSizePreset")),
                 showAvatar = json.optBoolean("showAvatar", true),
                 useCustomBackground = json.optBoolean("useCustomBackground", false),
                 builtinBackgroundId = json.optString("builtinBackgroundId", BuiltinBackground.CREAM_CLOUDS.id),

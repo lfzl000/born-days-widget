@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
@@ -87,11 +88,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.borndays.widget.data.WidgetStorage
 import com.borndays.widget.domain.BirthDateCalculator
+import com.borndays.widget.model.AvatarSizePreset
 import com.borndays.widget.model.BuiltinBackground
 import com.borndays.widget.model.SubtitleMode
 import com.borndays.widget.model.TEXT_COLOR_PRESETS
 import com.borndays.widget.model.WidgetConfig
 import com.borndays.widget.model.WidgetSizeClass
+import com.borndays.widget.ui.components.AvatarCropDialog
 import com.borndays.widget.ui.components.LunarDatePickerDialog
 import com.borndays.widget.ui.components.WidgetLivePreview
 import com.borndays.widget.ui.theme.BornDaysTheme
@@ -201,6 +204,7 @@ private fun WidgetConfigScreen(
     var config by remember(appWidgetId) { mutableStateOf(originalConfig) }
     var previewSize by remember { mutableStateOf(WidgetSizeClass.SIZE_2X2) }
     var showDatePicker by remember { mutableStateOf(false) }
+    var showAvatarCropDialog by remember { mutableStateOf(false) }
 
     val metrics = BirthDateCalculator.calculate(
         birthDate = config.parsedBirthDate(),
@@ -214,10 +218,17 @@ private fun WidgetConfigScreen(
         if (uri != null) {
             scope.launch {
                 val savedPath = withContext(Dispatchers.IO) {
-                    WidgetStorage.importImageFromUri(context, uri, appWidgetId, "avatar", 360)
+                    WidgetStorage.importImageFromUri(context, uri, appWidgetId, "avatar", 960)
                 }
                 if (savedPath != null) {
-                    config = config.copy(avatarPath = savedPath, showAvatar = true)
+                    config = config.copy(
+                        avatarPath = savedPath,
+                        avatarScale = 1.0f,
+                        avatarOffsetX = 0.0f,
+                        avatarOffsetY = 0.0f,
+                        showAvatar = true
+                    )
+                    showAvatarCropDialog = true
                 } else {
                     Toast.makeText(context, "读取头像失败，请重试", Toast.LENGTH_SHORT).show()
                 }
@@ -245,6 +256,26 @@ private fun WidgetConfigScreen(
                 }
             }
         }
+    }
+
+    val currentAvatarPath = config.avatarPath
+    if (showAvatarCropDialog && !currentAvatarPath.isNullOrBlank()) {
+        AvatarCropDialog(
+            imagePath = currentAvatarPath,
+            initialScale = config.avatarScale,
+            initialOffsetX = config.avatarOffsetX,
+            initialOffsetY = config.avatarOffsetY,
+            onDismiss = { showAvatarCropDialog = false },
+            onConfirm = { newScale, newOffsetX, newOffsetY ->
+                config = config.copy(
+                    avatarScale = newScale,
+                    avatarOffsetX = newOffsetX,
+                    avatarOffsetY = newOffsetY,
+                    showAvatar = true
+                )
+                showAvatarCropDialog = false
+            }
+        )
     }
 
     if (showDatePicker) {
@@ -595,10 +626,11 @@ private fun WidgetConfigScreen(
             EditorSectionCard(title = "头像设置") {
                 val avatarPreview by produceState<Bitmap?>(
                     initialValue = null,
-                    key1 = config.avatarPath
+                    key1 = config.avatarPath,
+                    key2 = Triple(config.avatarScale, config.avatarOffsetX, config.avatarOffsetY)
                 ) {
                     value = withContext(Dispatchers.Default) {
-                        WidgetBitmapRenderer.renderCircularAvatar(context, config, 128)
+                        WidgetBitmapRenderer.renderCircularAvatar(context, config, 144)
                     }
                 }
 
@@ -608,13 +640,17 @@ private fun WidgetConfigScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(62.dp)
                             .clip(CircleShape)
                             .background(WarmColors.SoftPeachSurface)
                             .clickable {
-                                avatarPicker.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                )
+                                if (config.avatarPath != null) {
+                                    showAvatarCropDialog = true
+                                } else {
+                                    avatarPicker.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                }
                             },
                         contentAlignment = Alignment.Center
                     ) {
@@ -637,9 +673,12 @@ private fun WidgetConfigScreen(
 
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             Button(
                                 onClick = {
                                     avatarPicker.launch(
@@ -647,43 +686,96 @@ private fun WidgetConfigScreen(
                                     )
                                 },
                                 shape = RoundedCornerShape(12.dp),
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 7.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = WarmColors.PeachPrimary)
                             ) {
-                                Text("从相册选择头像", fontSize = 13.sp)
+                                Text(if (config.avatarPath != null) "更换头像" else "从相册选择", fontSize = 12.5.sp)
                             }
 
                             if (config.avatarPath != null) {
                                 OutlinedButton(
-                                    onClick = { config = config.copy(avatarPath = null) },
+                                    onClick = { showAvatarCropDialog = true },
                                     shape = RoundedCornerShape(12.dp),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                                    border = BorderStroke(1.dp, WarmColors.PeachPrimary),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 7.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Crop,
+                                        contentDescription = null,
+                                        tint = WarmColors.PeachPrimary,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("调整位置/缩放", color = WarmColors.PeachPrimaryDark, fontSize = 12.sp)
+                                }
+
+                                OutlinedButton(
+                                    onClick = {
+                                        config = config.copy(
+                                            avatarPath = null,
+                                            avatarScale = 1.0f,
+                                            avatarOffsetX = 0.0f,
+                                            avatarOffsetY = 0.0f
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 7.dp)
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Refresh,
                                         contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Modifier.size(15.dp)
                                     )
-                                    Spacer(Modifier.width(4.dp))
+                                    Spacer(Modifier.width(3.dp))
                                     Text("默认", fontSize = 12.sp)
                                 }
                             }
                         }
+                    }
+                }
 
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "在小组件中显示头像",
-                                color = WarmColors.MutedTaupe,
-                                fontSize = 12.5.sp,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Switch(
-                                checked = config.showAvatar,
-                                onCheckedChange = { config = config.copy(showAvatar = it) },
-                                colors = SwitchDefaults.colors(checkedTrackColor = WarmColors.PeachPrimary)
+                Spacer(Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "头像显示大小",
+                        color = WarmColors.CocoaText,
+                        fontSize = 13.5.sp
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AvatarSizePreset.entries.forEach { preset ->
+                            FilterChip(
+                                selected = config.avatarSizePreset == preset,
+                                onClick = { config = config.copy(avatarSizePreset = preset) },
+                                label = { Text(preset.label, fontSize = 12.sp) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = WarmColors.SoftPeachSurface,
+                                    selectedLabelColor = WarmColors.PeachPrimaryDark
+                                )
                             )
                         }
                     }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "在小组件中显示头像",
+                        color = WarmColors.MutedTaupe,
+                        fontSize = 12.5.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = config.showAvatar,
+                        onCheckedChange = { config = config.copy(showAvatar = it) },
+                        colors = SwitchDefaults.colors(checkedTrackColor = WarmColors.PeachPrimary)
+                    )
                 }
             }
 

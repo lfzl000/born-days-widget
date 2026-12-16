@@ -181,12 +181,22 @@ class BornDaysWidgetProvider : AppWidgetProvider() {
             val bgBitmap = WidgetBitmapRenderer.renderBackgroundBitmap(context, config, sizeClass)
             views.setImageViewBitmap(R.id.iv_background, bgBitmap)
 
-            // 2. Avatar bitmap
+            // 2. Avatar bitmap & responsive size preset
             if (config.showAvatar) {
-                val avatarSizePx = if (sizeClass == WidgetSizeClass.SIZE_1X1) 96 else 128
+                val avatarSizePx = if (sizeClass == WidgetSizeClass.SIZE_1X1) 96 else 144
                 val avatarBitmap = WidgetBitmapRenderer.renderCircularAvatar(context, config, avatarSizePx)
                 views.setViewVisibility(R.id.iv_avatar, View.VISIBLE)
                 views.setImageViewBitmap(R.id.iv_avatar, avatarBitmap)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val avatarDp = when (sizeClass) {
+                        WidgetSizeClass.SIZE_1X1 -> config.avatarSizePreset.dp1x1
+                        WidgetSizeClass.SIZE_2X1 -> config.avatarSizePreset.dp2x1
+                        WidgetSizeClass.SIZE_1X2 -> config.avatarSizePreset.dp1x2
+                        WidgetSizeClass.SIZE_2X2 -> config.avatarSizePreset.dp2x2
+                    }
+                    views.setViewLayoutWidth(R.id.iv_avatar, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+                    views.setViewLayoutHeight(R.id.iv_avatar, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+                }
             } else {
                 views.setViewVisibility(R.id.iv_avatar, View.GONE)
             }

@@ -6,7 +6,7 @@
 
 **温馨治愈风格的 Android 出生天数与纪念日桌面小组件**
 
-[![版本](https://img.shields.io/badge/version-1.0.6-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
+[![版本](https://img.shields.io/badge/version-1.0.7-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
 [![GitHub Stars](https://img.shields.io/github/stars/lfzl000/born-days-widget?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/lfzl000/born-days-widget/stargazers)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-22C55E?style=flat-square&logo=android&logoColor=white&labelColor=0F172A)](#快速开始)
 [![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=0F172A)](#本地开发)
@@ -35,7 +35,7 @@
 - **丰富的成长副标题**：支持展示 `X岁X个月` / `X个月X天` 与 `距生日XX天`（或 `今天生日快乐`），选择未来日期时自动切换为预产期倒计时。
 
 ### 2. 自定义圆形头像与背景质感微调
-- **柔光描边圆形头像**：通过系统相册选择器挑选照片（无需敏感存储权限），自动纠正相机 EXIF 旋转方向，居中裁圆并绘制奶油白柔光描边；未选照片时提供可爱小熊矢量头像，也可一键隐藏。
+- **圆形头像交互编辑与尺寸调节**：通过系统相册选择器选图后自动进入圆形取景编辑器，支持**双指/滑块缩放（`1.0×～4.0×`）与单指拖动位置**（无损保存，随时可二次微调），并支持选择 **偏小 / 标准 / 偏大** 三档头像显示大小；未选图时提供可爱小熊矢量头像，也可一键隐藏。
 - **12 套内置治愈插画 + 相册选图**：内置 12 套水彩绘本与柔光风背景，切换预设时自动匹配和谐的推荐文字颜色；也支持从相册导入任意照片。
 - **文字清晰度全方位调节**：提供 10 种暖色系文字颜色、**暗色 / 柔白背景遮罩浓度（0%～70%）**、纯 Kotlin **StackBlur 背景模糊（0～25）** 以及 **中心柔光护眼底衬**，换任何复杂照片都能清晰可读。
 

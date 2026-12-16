@@ -1,5 +1,6 @@
 package com.borndays.widget
 
+import com.borndays.widget.domain.AvatarCropMath
 import com.borndays.widget.domain.BirthDateCalculator
 import com.borndays.widget.domain.ChineseLunarCalendar
 import com.borndays.widget.domain.LunarDate
@@ -169,5 +170,32 @@ class BirthDateCalculatorTest {
         // Earlier today 07:30 -> tomorrow 07:30:03
         val tomorrowMorning = WidgetRefreshScheduler.computeNextTrigger(now, 7, 30, 3)
         assertEquals(ZonedDateTime.of(2026, 12, 17, 7, 30, 3, 0, zone), tomorrowMorning)
+    }
+
+    @Test
+    fun avatarCropMath_keepsCircleAlwaysCoveredWithClampedPan() {
+        // Portrait 1000x2000 photo at 1.0x: horizontal pan locked to 0, vertical pan up to +/- 0.5
+        val (maxX1, maxY1) = AvatarCropMath.maxNormalizedPan(1000, 2000, 1.0f)
+        assertEquals(0f, maxX1, 0.001f)
+        assertEquals(0.5f, maxY1, 0.001f)
+
+        // Attempt extreme pan at 2.0x zoom on 1000x1000 square photo
+        val rect = AvatarCropMath.computeDrawRect(
+            srcWidth = 1000,
+            srcHeight = 1000,
+            centerX = 100f,
+            centerY = 100f,
+            circleDiameter = 100f,
+            scale = 2.0f,
+            offsetX = 5.0f,
+            offsetY = -5.0f
+        )
+        // Clamped to +/-0.5 -> circle [50..150] remains strictly inside drawn image [left..right]
+        assertEquals(0.5f, rect.clampedOffsetX, 0.001f)
+        assertEquals(-0.5f, rect.clampedOffsetY, 0.001f)
+        assertTrue(rect.left <= 50.001f)
+        assertTrue(rect.right >= 149.999f)
+        assertTrue(rect.top <= 50.001f)
+        assertTrue(rect.bottom >= 149.999f)
     }
 }

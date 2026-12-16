@@ -14,6 +14,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import androidx.core.content.ContextCompat
 import com.borndays.widget.R
+import com.borndays.widget.domain.AvatarCropMath
 import com.borndays.widget.model.WidgetConfig
 import com.borndays.widget.model.WidgetSizeClass
 import java.io.File
@@ -104,16 +105,16 @@ object WidgetBitmapRenderer {
     }
 
     /**
-     * Renders a circular avatar with a warm creamy-white border halo and subtle outer shadow.
+     * Renders a circular avatar with a warm creamy-white border halo and subtle outer shadow,
+     * honoring the user's non-destructive zoom & pan crop parameters.
      */
     fun renderCircularAvatar(
         context: Context,
         config: WidgetConfig,
         sizePx: Int = 128
     ): Bitmap {
+        val hasCustomAvatar = !config.avatarPath.isNullOrBlank() && File(config.avatarPath).exists()
         val raw = loadAvatarSource(context, config.avatarPath, sizePx)
-        val cropped = centerCropBitmap(raw, sizePx, sizePx)
-        if (cropped !== raw) raw.recycle()
 
         val output = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
@@ -122,6 +123,7 @@ object WidgetBitmapRenderer {
         val shadowPadding = (sizePx * 0.03f).coerceAtLeast(2f)
         val outerRadius = center - shadowPadding
         val innerRadius = outerRadius - borderWidth
+        val innerDiameter = innerRadius * 2f
 
         // Subtle soft shadow ring
         val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -137,7 +139,7 @@ object WidgetBitmapRenderer {
         }
         canvas.drawCircle(center, center, outerRadius, borderPaint)
 
-        // Circular clipped photo
+        // Circular clipped photo using exact AvatarCropMath coordinates
         val photoLayer = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         val photoCanvas = Canvas(photoLayer)
         val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
@@ -146,14 +148,23 @@ object WidgetBitmapRenderer {
         val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
         }
-        val dstRect = RectF(
-            center - innerRadius,
-            center - innerRadius,
-            center + innerRadius,
-            center + innerRadius
+
+        val scale = if (hasCustomAvatar) config.avatarScale else 1.0f
+        val offsetX = if (hasCustomAvatar) config.avatarOffsetX else 0.0f
+        val offsetY = if (hasCustomAvatar) config.avatarOffsetY else 0.0f
+        val drawRect = AvatarCropMath.computeDrawRect(
+            srcWidth = raw.width,
+            srcHeight = raw.height,
+            centerX = center,
+            centerY = center,
+            circleDiameter = innerDiameter,
+            scale = scale,
+            offsetX = offsetX,
+            offsetY = offsetY
         )
-        photoCanvas.drawBitmap(cropped, null, dstRect, xferPaint)
-        cropped.recycle()
+        val dstRect = RectF(drawRect.left, drawRect.top, drawRect.right, drawRect.bottom)
+        photoCanvas.drawBitmap(raw, null, dstRect, xferPaint)
+        raw.recycle()
 
         canvas.drawBitmap(photoLayer, 0f, 0f, null)
         photoLayer.recycle()

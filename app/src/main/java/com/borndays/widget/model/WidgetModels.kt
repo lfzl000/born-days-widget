@@ -160,6 +160,24 @@ val TEXT_COLOR_PRESETS = listOf(
     TextColorPreset("樱花粉", 0xFFFFE4EC.toInt())
 )
 
+enum class AvatarSizePreset(
+    val id: String,
+    val label: String,
+    val dp1x1: Float,
+    val dp2x1: Float,
+    val dp1x2: Float,
+    val dp2x2: Float
+) {
+    SMALL("small", "偏小", 24f, 38f, 36f, 33f),
+    MEDIUM("medium", "标准", 28f, 46f, 42f, 38f),
+    LARGE("large", "偏大", 32f, 52f, 48f, 45f);
+
+    companion object {
+        fun fromId(id: String?): AvatarSizePreset =
+            entries.firstOrNull { it.id == id } ?: MEDIUM
+    }
+}
+
 data class WidgetConfig(
     val appWidgetId: Int,
     val name: String = "小糯米",
@@ -167,6 +185,10 @@ data class WidgetConfig(
     val useLunarBirthday: Boolean = false,
     val inclusiveFirstDay: Boolean = true,
     val avatarPath: String? = null,
+    val avatarScale: Float = 1.0f,
+    val avatarOffsetX: Float = 0.0f,
+    val avatarOffsetY: Float = 0.0f,
+    val avatarSizePreset: AvatarSizePreset = AvatarSizePreset.MEDIUM,
     val showAvatar: Boolean = true,
     val useCustomBackground: Boolean = false,
     val builtinBackgroundId: String = BuiltinBackground.CREAM_CLOUDS.id,

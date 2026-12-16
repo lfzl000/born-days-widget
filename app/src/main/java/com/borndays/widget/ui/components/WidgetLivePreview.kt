@@ -78,11 +78,12 @@ fun WidgetLivePreview(
     val avatarBitmap by produceState<Bitmap?>(
         initialValue = null,
         key1 = config.avatarPath,
-        key2 = config.showAvatar
+        key2 = config.showAvatar,
+        key3 = Triple(config.avatarScale, config.avatarOffsetX, config.avatarOffsetY)
     ) {
         value = if (config.showAvatar) {
             withContext(Dispatchers.Default) {
-                WidgetBitmapRenderer.renderCircularAvatar(context, config, 128)
+                WidgetBitmapRenderer.renderCircularAvatar(context, config, 144)
             }
         } else {
             null
@@ -123,7 +124,7 @@ fun WidgetLivePreview(
                         Image(
                             bitmap = avatarBitmap!!.asImageBitmap(),
                             contentDescription = null,
-                            modifier = Modifier.size(28.dp)
+                            modifier = Modifier.size(config.avatarSizePreset.dp1x1.dp)
                         )
                         Spacer(Modifier.height(2.dp))
                     }
@@ -165,7 +166,7 @@ fun WidgetLivePreview(
                         Image(
                             bitmap = avatarBitmap!!.asImageBitmap(),
                             contentDescription = null,
-                            modifier = Modifier.size(46.dp)
+                            modifier = Modifier.size(config.avatarSizePreset.dp2x1.dp)
                         )
                         Spacer(Modifier.width(10.dp))
                     }
@@ -229,7 +230,7 @@ fun WidgetLivePreview(
                         Image(
                             bitmap = avatarBitmap!!.asImageBitmap(),
                             contentDescription = null,
-                            modifier = Modifier.size(42.dp)
+                            modifier = Modifier.size(config.avatarSizePreset.dp1x2.dp)
                         )
                         Spacer(Modifier.height(5.dp))
                     }
@@ -295,7 +296,7 @@ fun WidgetLivePreview(
                             Image(
                                 bitmap = avatarBitmap!!.asImageBitmap(),
                                 contentDescription = null,
-                                modifier = Modifier.size(38.dp)
+                                modifier = Modifier.size(config.avatarSizePreset.dp2x2.dp)
                             )
                             Spacer(Modifier.width(7.dp))
                         }

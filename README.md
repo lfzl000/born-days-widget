@@ -6,7 +6,7 @@
 
 **Warm Healing Baby & Milestone Days-Lived Home Screen Widget for Android**
 
-[![Version](https://img.shields.io/badge/version-1.0.6-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
+[![Version](https://img.shields.io/badge/version-1.0.7-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
 [![GitHub Stars](https://img.shields.io/github/stars/lfzl000/born-days-widget?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/lfzl000/born-days-widget/stargazers)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-22C55E?style=flat-square&logo=android&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=0F172A)](#development)
@@ -35,7 +35,7 @@ English · [简体中文](README.zh-CN.md) · [Core Features](#core-features) ·
 - **Rich milestone subtitles**: Displays age breakdown (`X岁X个月` / `X个月X天`) and countdown to next solar or lunar birthday, plus graceful due-date countdowns when a future date is selected.
 
 ### 2. Custom Circular Avatars & Visual Tuning
-- **Circular halo avatar**: Pick any photo via Android Photo Picker (no legacy storage permission required), automatically corrected for camera EXIF orientation and rendered with a soft cream halo ring and subtle drop shadow; includes a cute built-in vector bear fallback and a visibility toggle.
+- **Circular halo avatar & interactive cropper**: Pick any photo via Android Photo Picker (no legacy storage permission required) and fine-tune zoom (`1.0×–4.0×`) and position inside a circular crop editor (pinch/drag/slider, non-destructive re-editing), plus choose between **Small / Medium / Large** avatar display sizes. Includes a cute built-in vector bear fallback and a visibility toggle.
 - **12 curated warm backgrounds + custom photos**: Switch between 12 built-in watercolor/pastel themes (each paired with a harmonious recommended text color) or pick any custom photo from your gallery.
 - **Full readability controls**: Choose from 10 curated warm text colors, adjust dark/soft-white scrim opacity (`0%–70%`), apply smooth pure-Kotlin StackBlur (`0–25`), and toggle a soft center readability backdrop for busy photos.
 
