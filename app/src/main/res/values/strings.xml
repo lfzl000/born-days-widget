@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">成长小组件</string>
+    <string name="widget_name">暖光成长天数</string>
+    <string name="widget_description">温馨治愈风出生天数小组件，支持自定义名字、头像、插画/相册背景，自由缩放至最大 2×2</string>
+</resources>

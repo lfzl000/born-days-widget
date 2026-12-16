@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Soft cream circle background -->
+    <path
+        android:fillColor="#FFF1E0"
+        android:pathData="M48,48m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+    <!-- Cute bear left ear -->
+    <path
+        android:fillColor="#E2B08A"
+        android:pathData="M29,30m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#F5D3B8"
+        android:pathData="M29,30m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <!-- Cute bear right ear -->
+    <path
+        android:fillColor="#E2B08A"
+        android:pathData="M67,30m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#F5D3B8"
+        android:pathData="M67,30m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <!-- Bear face -->
+    <path
+        android:fillColor="#E9BE9B"
+        android:pathData="M48,54m-24,0a24,22 0,1 1,48 0a24,22 0,1 1,-48 0" />
+    <!-- Snout -->
+    <path
+        android:fillColor="#FFF7EE"
+        android:pathData="M48,59m-10,0a10,8 0,1 1,20 0a10,8 0,1 1,-20 0" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#5B3E31"
+        android:pathData="M38.5,50m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0" />
+    <path
+        android:fillColor="#5B3E31"
+        android:pathData="M57.5,50m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0" />
+    <!-- Rosy cheeks -->
+    <path
+        android:fillColor="#F6B5AE"
+        android:pathData="M32,56.5m-4,0a4,2.8 0,1 1,8 0a4,2.8 0,1 1,-8 0" />
+    <path
+        android:fillColor="#F6B5AE"
+        android:pathData="M64,56.5m-4,0a4,2.8 0,1 1,8 0a4,2.8 0,1 1,-8 0" />
+    <!-- Nose -->
+    <path
+        android:fillColor="#6B4433"
+        android:pathData="M48,56.2m-3.2,0a3.2,2.2 0,1 1,6.4 0a3.2,2.2 0,1 1,-6.4 0" />
+    <!-- Smile -->
+    <path
+        android:pathData="M43.5,61.5 Q48,65.2 52.5,61.5"
+        android:strokeWidth="2.2"
+        android:strokeColor="#6B4433"
+        android:strokeLineCap="round" />
+</vector>

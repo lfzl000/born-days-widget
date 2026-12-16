@@ -1,0 +1,17 @@
+# Android / Gradle / Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Signing secrets & build artifacts (never commit to git)
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.apk
+*.aab

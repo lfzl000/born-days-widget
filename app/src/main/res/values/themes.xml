@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BornDaysWidget" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFFBF5</item>
+        <item name="android:navigationBarColor">#FFFBF5</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
