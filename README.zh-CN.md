@@ -6,7 +6,7 @@
 
 **温馨治愈风格的 Android 出生天数与纪念日桌面小组件**
 
-[![版本](https://img.shields.io/badge/version-1.0.7-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
+[![版本](https://img.shields.io/badge/version-1.0.8-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
 [![GitHub Stars](https://img.shields.io/github/stars/lfzl000/born-days-widget?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/lfzl000/born-days-widget/stargazers)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-22C55E?style=flat-square&logo=android&logoColor=white&labelColor=0F172A)](#快速开始)
 [![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=0F172A)](#本地开发)
@@ -19,9 +19,9 @@
 
 <br />
 
-**`成长小组件`（`born-days-widget`）** 是一款基于 **Kotlin + Jetpack Compose + 原生 AppWidget（`RemoteViews`）** 开发的温馨治愈风 Android 桌面小组件应用。支持记录宝宝、家人或宠物的出生天数，自由设置名字、圆形头像、**阳历 / 农历生日**、12 套内置治愈插画背景（或相册自定义照片）、`1×1`～`2×2` 自适应排版，以及可自定义时间点的每日自动刷新——全程完全离线，无联网权限、无广告、无追踪。
+**`成长小组件`（`born-days-widget`）** 是一款基于 **Kotlin + Jetpack Compose + 原生 AppWidget（`RemoteViews`）** 开发的温馨治愈风 Android 桌面小组件应用。支持记录宝宝、家人或宠物的出生天数，自由设置名字、圆形头像、**阳历 / 农历生日**、20 套内置治愈插画背景（或相册自定义照片）、`1×1`～`2×2` 自适应排版，以及可自定义时间点的每日自动刷新——全程完全离线，无联网权限、无广告、无追踪。
 
-| 自适应多尺寸（最大 `2×2`） | 阳历 / 农历双历法生日 | 12 套治愈背景 + 相册自定义 | 自定义每日自动刷新 |
+| 自适应多尺寸（最大 `2×2`） | 阳历 / 农历双历法生日 | 20 套治愈背景 + 相册自定义 | 自定义每日自动刷新 |
 | :---: | :---: | :---: | :---: |
 | **`1×1` / `2×1` / `1×2` / `2×2`**<br><sub>自动缩字防截断 · 支持多组件独立配置</sub> | **1900–2100 天文农历历表**<br><sub>三列农历选择器 · 闰月与大小月兜底</sub> | **模糊、遮罩与柔光头像**<br><sub>相册选图自动修正 EXIF 方向</sub> | **默认 `00:00` 或任意时间**<br><sub>穿透休眠闹钟 + 兜底补刷巡检</sub> |
 
@@ -36,7 +36,7 @@
 
 ### 2. 自定义圆形头像与背景质感微调
 - **圆形头像交互编辑与尺寸调节**：通过系统相册选择器选图后自动进入圆形取景编辑器，支持**双指/滑块缩放（`1.0×～4.0×`）与单指拖动位置**（无损保存，随时可二次微调），并支持选择 **偏小 / 标准 / 偏大** 三档头像显示大小；未选图时提供可爱小熊矢量头像，也可一键隐藏。
-- **12 套内置治愈插画 + 相册选图**：内置 12 套水彩绘本与柔光风背景，切换预设时自动匹配和谐的推荐文字颜色；也支持从相册导入任意照片。
+- **20 套内置治愈插画 + 列表式选择 + 相册选图**：内置 20 套统一水彩绘本风背景（16 款浅色 + 4 款夜色），支持列表样式浏览、浅色/夜色快速筛选及自动匹配推荐文字颜色；也支持从相册导入任意照片。
 - **文字清晰度全方位调节**：提供 10 种暖色系文字颜色、**暗色 / 柔白背景遮罩浓度（0%～70%）**、纯 Kotlin **StackBlur 背景模糊（0～25）** 以及 **中心柔光护眼底衬**，换任何复杂照片都能清晰可读。
 
 ### 3. 最大 `2×2` 自适应布局与多组件独立管理
@@ -52,7 +52,7 @@
 
 ## 内置主题预览
 
-全部 12 套内置背景均采用「四周点缀、中心留白」构图，保证文字与头像在不同尺寸下都清爽易读：
+全部 20 套内置背景均采用「四周点缀、中心留白」构图，保证文字与头像在不同尺寸下都清爽易读：
 
 | 奶油云朵 | 星月晚安 | 蜜桃彩虹 | 薄荷晴空 |
 | :---: | :---: | :---: | :---: |
@@ -65,6 +65,14 @@
 | 极光星夜 | 海盐微风 | 暖秋奶油 | 初雪暖冬 |
 | :---: | :---: | :---: | :---: |
 | <img src="app/src/main/res/drawable-nodpi/bg_aurora_night.jpg" width="150" alt="极光星夜" /> | <img src="app/src/main/res/drawable-nodpi/bg_ocean_breeze.jpg" width="150" alt="海盐微风" /> | <img src="app/src/main/res/drawable-nodpi/bg_autumn_cream.jpg" width="150" alt="暖秋奶油" /> | <img src="app/src/main/res/drawable-nodpi/bg_snowy_winter.jpg" width="150" alt="初雪暖冬" /> |
+
+| 草莓奶昔 | 晨露森语 | 热气球梦 | 棉花糖云 |
+| :---: | :---: | :---: | :---: |
+| <img src="app/src/main/res/drawable-nodpi/bg_strawberry_cream.jpg" width="150" alt="草莓奶昔" /> | <img src="app/src/main/res/drawable-nodpi/bg_eucalyptus_morning.jpg" width="150" alt="晨露森语" /> | <img src="app/src/main/res/drawable-nodpi/bg_hot_air_balloon.jpg" width="150" alt="热气球梦" /> | <img src="app/src/main/res/drawable-nodpi/bg_cotton_candy_dusk.jpg" width="150" alt="棉花糖云" /> |
+
+| 青柠气泡 | 鲸鱼梦海 | 抹茶清风 | 萤火仲夏 |
+| :---: | :---: | :---: | :---: |
+| <img src="app/src/main/res/drawable-nodpi/bg_lemon_soda.jpg" width="150" alt="青柠气泡" /> | <img src="app/src/main/res/drawable-nodpi/bg_whale_lullaby.jpg" width="150" alt="鲸鱼梦海" /> | <img src="app/src/main/res/drawable-nodpi/bg_matcha_garden.jpg" width="150" alt="抹茶清风" /> | <img src="app/src/main/res/drawable-nodpi/bg_midnight_fireflies.jpg" width="150" alt="萤火仲夏" /> |
 
 ---
 
@@ -181,7 +189,7 @@ born-days-widget/
         │   ├── AndroidManifest.xml           # Activity、WidgetProvider 与广播声明
         │   ├── java/com/borndays/widget/
         │   │   ├── BornDaysApp.kt            # Application 入口与调度器初始化
-        │   │   ├── model/WidgetModels.kt     # 配置模型、12 套内置背景、10 种文字配色与尺寸枚举
+        │   │   ├── model/WidgetModels.kt     # 配置模型、20 套内置背景、10 种文字配色与尺寸枚举
         │   │   ├── domain/
         │   │   │   ├── BirthDateCalculator.kt    # 出生天数、岁数月龄与生日倒计时计算
         │   │   │   └── ChineseLunarCalendar.kt   # 纯 Kotlin 1900–2100 农历历法引擎
@@ -199,7 +207,7 @@ born-days-widget/
         │   │       │   └── LunarDatePickerDialog.kt # 三列农历日期选择弹窗
         │   │       └── theme/WarmTheme.kt        # 奶油暖色系 Material 3 主题
         │   └── res/
-        │       ├── drawable-nodpi/           # 12 套内置水彩背景与自适应图标素材
+        │       ├── drawable-nodpi/           # 20 套内置水彩背景与自适应图标素材
         │       ├── layout/                   # 1×1、2×1、1×2、2×2 及预览布局 XML
         │       └── xml/born_days_widget_info.xml # 小组件尺寸范围（最小 1×1，最大 2×2）声明
         └── test/java/com/borndays/widget/

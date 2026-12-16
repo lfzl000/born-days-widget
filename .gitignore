@@ -15,3 +15,6 @@ keystore/
 *.keystore
 *.apk
 *.aab
+
+# Generated intermediate AI art assets
+generated_images/

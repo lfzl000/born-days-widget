@@ -6,7 +6,7 @@
 
 **Warm Healing Baby & Milestone Days-Lived Home Screen Widget for Android**
 
-[![Version](https://img.shields.io/badge/version-1.0.7-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
+[![Version](https://img.shields.io/badge/version-1.0.8-E0835A?style=flat-square&labelColor=0F172A)](app/build.gradle.kts)
 [![GitHub Stars](https://img.shields.io/github/stars/lfzl000/born-days-widget?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/lfzl000/born-days-widget/stargazers)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-22C55E?style=flat-square&logo=android&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=0F172A)](#development)
@@ -19,9 +19,9 @@ English · [简体中文](README.zh-CN.md) · [Core Features](#core-features) ·
 
 <br />
 
-**`born-days-widget`** (**成长小组件**) is a warm, healing-style Android home screen widget built with **Kotlin + Jetpack Compose + native Android AppWidget (`RemoteViews`)**. Track how many days your baby, loved one, or pet has been in the world with custom names, circular avatars, **Solar & Chinese Lunar birthdays**, 12 built-in storybook watercolor backgrounds (or your own photos), adaptive `1×1` to `2×2` layouts, and customizable daily auto-refresh schedules — completely offline with zero ads or tracking.
+**`born-days-widget`** (**成长小组件**) is a warm, healing-style Android home screen widget built with **Kotlin + Jetpack Compose + native Android AppWidget (`RemoteViews`)**. Track how many days your baby, loved one, or pet has been in the world with custom names, circular avatars, **Solar & Chinese Lunar birthdays**, 20 built-in storybook watercolor backgrounds (or your own photos), adaptive `1×1` to `2×2` layouts, and customizable daily auto-refresh schedules — completely offline with zero ads or tracking.
 
-| Adaptive Layouts (`1×1 ~ 2×2`) | Solar & Chinese Lunar Birthdays | 12 Built-in Themes & Custom Photos | Custom Daily Auto-Refresh |
+| Adaptive Layouts (`1×1 ~ 2×2`) | Solar & Chinese Lunar Birthdays | 20 Built-in Themes & Custom Photos | Custom Daily Auto-Refresh |
 | :---: | :---: | :---: | :---: |
 | **4 Tailored Layouts**<br><sub>Auto-sizing text & multi-widget support</sub> | **1900–2100 Astronomical Table**<br><sub>Leap-month & 29/30-day fallback</sub> | **StackBlur, Scrim & Halo Avatar**<br><sub>EXIF-corrected private photo storage</sub> | **Default `00:00` or Any Time**<br><sub>Doze-safe Alarms + WorkManager net</sub> |
 
@@ -36,7 +36,7 @@ English · [简体中文](README.zh-CN.md) · [Core Features](#core-features) ·
 
 ### 2. Custom Circular Avatars & Visual Tuning
 - **Circular halo avatar & interactive cropper**: Pick any photo via Android Photo Picker (no legacy storage permission required) and fine-tune zoom (`1.0×–4.0×`) and position inside a circular crop editor (pinch/drag/slider, non-destructive re-editing), plus choose between **Small / Medium / Large** avatar display sizes. Includes a cute built-in vector bear fallback and a visibility toggle.
-- **12 curated warm backgrounds + custom photos**: Switch between 12 built-in watercolor/pastel themes (each paired with a harmonious recommended text color) or pick any custom photo from your gallery.
+- **20 curated warm watercolor backgrounds + custom photos**: Browse 20 cohesive storybook watercolor themes (16 light & 4 night themes, each paired with a harmonious recommended text color) in a clean vertical list with tone filters, or pick any custom photo from your gallery.
 - **Full readability controls**: Choose from 10 curated warm text colors, adjust dark/soft-white scrim opacity (`0%–70%`), apply smooth pure-Kotlin StackBlur (`0–25`), and toggle a soft center readability backdrop for busy photos.
 
 ### 3. Adaptive `1×1` to `2×2` Multi-Widget Support
@@ -52,7 +52,7 @@ English · [简体中文](README.zh-CN.md) · [Core Features](#core-features) ·
 
 ## Built-in Themes
 
-All 12 built-in backgrounds feature uncluttered centers for effortless readability across `1×1` to `2×2` cards:
+All 20 built-in backgrounds feature uncluttered centers for effortless readability across `1×1` to `2×2` cards:
 
 | 奶油云朵 (Cream Clouds) | 星月晚安 (Starry Moon) | 蜜桃彩虹 (Peach Rainbow) | 薄荷晴空 (Mint Breeze) |
 | :---: | :---: | :---: | :---: |
@@ -65,6 +65,14 @@ All 12 built-in backgrounds feature uncluttered centers for effortless readabili
 | 极光星夜 (Aurora Night) | 海盐微风 (Ocean Breeze) | 暖秋奶油 (Autumn Cream) | 初雪暖冬 (Snowy Winter) |
 | :---: | :---: | :---: | :---: |
 | <img src="app/src/main/res/drawable-nodpi/bg_aurora_night.jpg" width="150" alt="Aurora Night" /> | <img src="app/src/main/res/drawable-nodpi/bg_ocean_breeze.jpg" width="150" alt="Ocean Breeze" /> | <img src="app/src/main/res/drawable-nodpi/bg_autumn_cream.jpg" width="150" alt="Autumn Cream" /> | <img src="app/src/main/res/drawable-nodpi/bg_snowy_winter.jpg" width="150" alt="Snowy Winter" /> |
+
+| 草莓奶昔 (Strawberry Cream) | 晨露森语 (Eucalyptus Morning) | 热气球梦 (Hot Air Balloon) | 棉花糖云 (Cotton Candy Dusk) |
+| :---: | :---: | :---: | :---: |
+| <img src="app/src/main/res/drawable-nodpi/bg_strawberry_cream.jpg" width="150" alt="Strawberry Cream" /> | <img src="app/src/main/res/drawable-nodpi/bg_eucalyptus_morning.jpg" width="150" alt="Eucalyptus Morning" /> | <img src="app/src/main/res/drawable-nodpi/bg_hot_air_balloon.jpg" width="150" alt="Hot Air Balloon" /> | <img src="app/src/main/res/drawable-nodpi/bg_cotton_candy_dusk.jpg" width="150" alt="Cotton Candy Dusk" /> |
+
+| 青柠气泡 (Lemon Soda) | 鲸鱼梦海 (Whale Lullaby) | 抹茶清风 (Matcha Garden) | 萤火仲夏 (Midnight Fireflies) |
+| :---: | :---: | :---: | :---: |
+| <img src="app/src/main/res/drawable-nodpi/bg_lemon_soda.jpg" width="150" alt="Lemon Soda" /> | <img src="app/src/main/res/drawable-nodpi/bg_whale_lullaby.jpg" width="150" alt="Whale Lullaby" /> | <img src="app/src/main/res/drawable-nodpi/bg_matcha_garden.jpg" width="150" alt="Matcha Garden" /> | <img src="app/src/main/res/drawable-nodpi/bg_midnight_fireflies.jpg" width="150" alt="Midnight Fireflies" /> |
 
 ---
 
@@ -181,7 +189,7 @@ born-days-widget/
         │   ├── AndroidManifest.xml           # Activities, WidgetProvider & broadcast filters
         │   ├── java/com/borndays/widget/
         │   │   ├── BornDaysApp.kt            # Application entry & scheduler bootstrap
-        │   │   ├── model/WidgetModels.kt     # Config models, 12 themes, 10 color presets, size classes
+        │   │   ├── model/WidgetModels.kt     # Config models, 20 themes, 10 color presets, size classes
         │   │   ├── domain/
         │   │   │   ├── BirthDateCalculator.kt    # Days-lived, age breakdown & birthday math
         │   │   │   └── ChineseLunarCalendar.kt   # Pure-Kotlin 1900–2100 lunar calendar engine
@@ -199,7 +207,7 @@ born-days-widget/
         │   │       │   └── LunarDatePickerDialog.kt # 3-column Chinese lunar date picker
         │   │       └── theme/WarmTheme.kt        # Warm cream & peach Material 3 palette
         │   └── res/
-        │       ├── drawable-nodpi/           # 12 built-in watercolor backgrounds & adaptive icon art
+        │       ├── drawable-nodpi/           # 20 built-in watercolor backgrounds & adaptive icon art
         │       ├── layout/                   # 1×1, 2×1, 1×2, 2×2 & picker preview layouts
         │       └── xml/born_days_widget_info.xml # Widget sizing (min 1×1, max 2×2) & metadata
         └── test/java/com/borndays/widget/

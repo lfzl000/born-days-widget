@@ -38,7 +38,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -80,21 +79,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.borndays.widget.data.WidgetStorage
 import com.borndays.widget.domain.BirthDateCalculator
 import com.borndays.widget.model.AvatarSizePreset
-import com.borndays.widget.model.BuiltinBackground
 import com.borndays.widget.model.SubtitleMode
 import com.borndays.widget.model.TEXT_COLOR_PRESETS
 import com.borndays.widget.model.WidgetConfig
 import com.borndays.widget.model.WidgetSizeClass
 import com.borndays.widget.ui.components.AvatarCropDialog
+import com.borndays.widget.ui.components.BackgroundListSelector
 import com.borndays.widget.ui.components.LunarDatePickerDialog
 import com.borndays.widget.ui.components.WidgetLivePreview
 import com.borndays.widget.ui.theme.BornDaysTheme
@@ -779,110 +776,31 @@ private fun WidgetConfigScreen(
                 }
             }
 
-            // 4. Backgrounds Gallery (6 Warm Built-in + Custom Photo)
-            EditorSectionCard(title = "背景图（内置温馨插画 / 相册自定义）") {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    // Custom photo picker tile first for quick access
-                    item {
-                        val isCustomSelected = config.useCustomBackground && config.customBackgroundPath != null
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.clickable {
-                                bgPicker.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                )
-                            }
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(72.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(WarmColors.SoftPeachSurface)
-                                    .border(
-                                        width = if (isCustomSelected) 2.5.dp else 1.dp,
-                                        color = if (isCustomSelected) WarmColors.SelectedBorder else WarmColors.WarmDivider,
-                                        shape = RoundedCornerShape(16.dp)
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.AddPhotoAlternate,
-                                    contentDescription = "相册选图",
-                                    tint = WarmColors.PeachPrimary,
-                                    modifier = Modifier.size(28.dp)
-                                )
-                            }
-                            Spacer(Modifier.height(5.dp))
-                            Text(
-                                text = if (isCustomSelected) "更换相册图" else "相册选图",
-                                color = if (isCustomSelected) WarmColors.PeachPrimaryDark else WarmColors.CocoaText,
-                                fontSize = 11.5.sp,
-                                fontWeight = if (isCustomSelected) FontWeight.Bold else FontWeight.Normal
-                            )
-                        }
+            // 4. Backgrounds List (20 Warm Built-in Watercolors + Custom Photo)
+            EditorSectionCard(title = "背景图选择") {
+                BackgroundListSelector(
+                    config = config,
+                    onPickCustomPhoto = {
+                        bgPicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    onSelectCustomExisting = {
+                        config = config.copy(
+                            useCustomBackground = true,
+                            overlayAlpha = if (config.overlayAlpha < 0.12f) 0.18f else config.overlayAlpha
+                        )
+                    },
+                    onSelectBuiltin = { preset ->
+                        config = config.copy(
+                            useCustomBackground = false,
+                            builtinBackgroundId = preset.id,
+                            textColor = preset.recommendedTextColor,
+                            overlayIsDark = preset.defaultOverlayDark,
+                            overlayAlpha = 0f
+                        )
                     }
-
-                    items(BuiltinBackground.entries) { preset ->
-                        val isSelected = !config.useCustomBackground && config.builtinBackgroundId == preset.id
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.clickable {
-                                config = config.copy(
-                                    useCustomBackground = false,
-                                    builtinBackgroundId = preset.id,
-                                    textColor = preset.recommendedTextColor,
-                                    overlayIsDark = preset.defaultOverlayDark,
-                                    overlayAlpha = 0f
-                                )
-                            }
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(72.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .border(
-                                        width = if (isSelected) 2.5.dp else 1.dp,
-                                        color = if (isSelected) WarmColors.SelectedBorder else WarmColors.WarmDivider,
-                                        shape = RoundedCornerShape(16.dp)
-                                    )
-                            ) {
-                                Image(
-                                    painter = painterResource(preset.drawableRes),
-                                    contentDescription = preset.label,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                                if (isSelected) {
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(4.dp)
-                                            .size(20.dp)
-                                            .background(WarmColors.PeachPrimary, CircleShape),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Check,
-                                            contentDescription = null,
-                                            tint = Color.White,
-                                            modifier = Modifier.size(13.dp)
-                                        )
-                                    }
-                                }
-                            }
-                            Spacer(Modifier.height(5.dp))
-                            Text(
-                                text = preset.label,
-                                color = if (isSelected) WarmColors.PeachPrimaryDark else WarmColors.CocoaText,
-                                fontSize = 11.5.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            )
-                        }
-                    }
-                }
+                )
             }
 
             // 5. Visual Tuning Card (Text Color, Overlay Mask, Blur, Soft Backdrop)

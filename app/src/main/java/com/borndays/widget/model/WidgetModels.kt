@@ -7,6 +7,7 @@ import java.time.LocalDate
 enum class BuiltinBackground(
     val id: String,
     val label: String,
+    val subtitle: String,
     @DrawableRes val drawableRes: Int,
     val recommendedTextColor: Int,
     val defaultOverlayDark: Boolean
@@ -14,6 +15,7 @@ enum class BuiltinBackground(
     CREAM_CLOUDS(
         id = "cream_clouds",
         label = "奶油云朵",
+        subtitle = "暖黄柔云 · 温馨百搭",
         drawableRes = R.drawable.bg_cream_clouds,
         recommendedTextColor = 0xFF4E362E.toInt(),
         defaultOverlayDark = false
@@ -21,6 +23,7 @@ enum class BuiltinBackground(
     STARRY_MOON(
         id = "starry_moon",
         label = "星月晚安",
+        subtitle = "谧静夜空 · 弯月星尘",
         drawableRes = R.drawable.bg_starry_moon,
         recommendedTextColor = 0xFFFFFDF8.toInt(),
         defaultOverlayDark = true
@@ -28,6 +31,7 @@ enum class BuiltinBackground(
     PEACH_RAINBOW(
         id = "peach_rainbow",
         label = "蜜桃彩虹",
+        subtitle = "柔粉虹光 · 轻云漫卷",
         drawableRes = R.drawable.bg_peach_rainbow,
         recommendedTextColor = 0xFF5A3B31.toInt(),
         defaultOverlayDark = false
@@ -35,6 +39,7 @@ enum class BuiltinBackground(
     MINT_BREEZE(
         id = "mint_breeze",
         label = "薄荷晴空",
+        subtitle = "清透晴岚 · 雏菊草坡",
         drawableRes = R.drawable.bg_mint_breeze,
         recommendedTextColor = 0xFF2F4A40.toInt(),
         defaultOverlayDark = false
@@ -42,6 +47,7 @@ enum class BuiltinBackground(
     HONEY_SUNSHINE(
         id = "honey_sunshine",
         label = "暖阳蜂蜜",
+        subtitle = "晨光微曦 · 蜜糖星辉",
         drawableRes = R.drawable.bg_honey_sunshine,
         recommendedTextColor = 0xFF5E3F24.toInt(),
         defaultOverlayDark = false
@@ -49,6 +55,7 @@ enum class BuiltinBackground(
     SAKURA_MILK(
         id = "sakura_milk",
         label = "樱花牛奶",
+        subtitle = "落樱柔枝 · 奶白浅粉",
         drawableRes = R.drawable.bg_sakura_milk,
         recommendedTextColor = 0xFF5D3741.toInt(),
         defaultOverlayDark = false
@@ -56,6 +63,7 @@ enum class BuiltinBackground(
     LAVENDER_DREAM(
         id = "lavender_dream",
         label = "薰衣草梦",
+        subtitle = "淡紫花穗 · 朦胧星雾",
         drawableRes = R.drawable.bg_lavender_dream,
         recommendedTextColor = 0xFF4C3352.toInt(),
         defaultOverlayDark = false
@@ -63,6 +71,7 @@ enum class BuiltinBackground(
     SUNSET_GLOW(
         id = "sunset_glow",
         label = "晚霞橘光",
+        subtitle = "暮色橘云 · 暖金柔晖",
         drawableRes = R.drawable.bg_sunset_glow,
         recommendedTextColor = 0xFF543129.toInt(),
         defaultOverlayDark = false
@@ -70,6 +79,7 @@ enum class BuiltinBackground(
     AURORA_NIGHT(
         id = "aurora_night",
         label = "极光星夜",
+        subtitle = "深蓝极夜 · 翡紫极光",
         drawableRes = R.drawable.bg_aurora_night,
         recommendedTextColor = 0xFFFFFDF8.toInt(),
         defaultOverlayDark = true
@@ -77,6 +87,7 @@ enum class BuiltinBackground(
     OCEAN_BREEZE(
         id = "ocean_breeze",
         label = "海盐微风",
+        subtitle = "晴海浪花 · 贝壳轻语",
         drawableRes = R.drawable.bg_ocean_breeze,
         recommendedTextColor = 0xFF2C4659.toInt(),
         defaultOverlayDark = false
@@ -84,6 +95,7 @@ enum class BuiltinBackground(
     AUTUMN_CREAM(
         id = "autumn_cream",
         label = "暖秋奶油",
+        subtitle = "枫叶银杏 · 橡果秋意",
         drawableRes = R.drawable.bg_autumn_cream,
         recommendedTextColor = 0xFF5A3924.toInt(),
         defaultOverlayDark = false
@@ -91,9 +103,74 @@ enum class BuiltinBackground(
     SNOWY_WINTER(
         id = "snowy_winter",
         label = "初雪暖冬",
+        subtitle = "雪松静林 · 轻雪冬阳",
         drawableRes = R.drawable.bg_snowy_winter,
         recommendedTextColor = 0xFF2E4257.toInt(),
         defaultOverlayDark = false
+    ),
+    STRAWBERRY_CREAM(
+        id = "strawberry_cream",
+        label = "草莓奶昔",
+        subtitle = "粉嫩莓果 · 奶油甜香",
+        drawableRes = R.drawable.bg_strawberry_cream,
+        recommendedTextColor = 0xFF63333D.toInt(),
+        defaultOverlayDark = false
+    ),
+    EUCALYPTUS_MORNING(
+        id = "eucalyptus_morning",
+        label = "晨露森语",
+        subtitle = "尤加利叶 · 浅雾晨露",
+        drawableRes = R.drawable.bg_eucalyptus_morning,
+        recommendedTextColor = 0xFF2D483A.toInt(),
+        defaultOverlayDark = false
+    ),
+    HOT_AIR_BALLOON(
+        id = "hot_air_balloon",
+        label = "热气球梦",
+        subtitle = "晴空漫游 · 童话气球",
+        drawableRes = R.drawable.bg_hot_air_balloon,
+        recommendedTextColor = 0xFF3C4B64.toInt(),
+        defaultOverlayDark = false
+    ),
+    COTTON_CANDY_DUSK(
+        id = "cotton_candy_dusk",
+        label = "棉花糖云",
+        subtitle = "粉蓝云海 · 梦幻微光",
+        drawableRes = R.drawable.bg_cotton_candy_dusk,
+        recommendedTextColor = 0xFF533B5C.toInt(),
+        defaultOverlayDark = false
+    ),
+    LEMON_SODA(
+        id = "lemon_soda",
+        label = "青柠气泡",
+        subtitle = "鲜柠微泡 · 明媚盛夏",
+        drawableRes = R.drawable.bg_lemon_soda,
+        recommendedTextColor = 0xFF3E4D2C.toInt(),
+        defaultOverlayDark = false
+    ),
+    WHALE_LULLABY(
+        id = "whale_lullaby",
+        label = "鲸鱼梦海",
+        subtitle = "深海蓝鲸 · 柔星入梦",
+        drawableRes = R.drawable.bg_whale_lullaby,
+        recommendedTextColor = 0xFFFFFDF8.toInt(),
+        defaultOverlayDark = true
+    ),
+    MATCHA_GARDEN(
+        id = "matcha_garden",
+        label = "抹茶清风",
+        subtitle = "青竹素雅 · 抹茶淡韵",
+        drawableRes = R.drawable.bg_matcha_garden,
+        recommendedTextColor = 0xFF364A32.toInt(),
+        defaultOverlayDark = false
+    ),
+    MIDNIGHT_FIREFLIES(
+        id = "midnight_fireflies",
+        label = "萤火仲夏",
+        subtitle = "森夜微萤 · 仲夏草影",
+        drawableRes = R.drawable.bg_midnight_fireflies,
+        recommendedTextColor = 0xFFFFFDF8.toInt(),
+        defaultOverlayDark = true
     );
 
     companion object {
